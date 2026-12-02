@@ -1,0 +1,84 @@
+/* ============================================================
+   sky.css —— 浅白星座背景层
+   一层全屏画布，位于所有正文之下，不改动任何文字、字号、间距与排版。
+   接入：在 _includes/head/custom.html 中引入本文件与 sky.js。
+   ============================================================ */
+
+/* ---------- 画布 ---------- */
+#sky {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: -1;              /* 压在正文之下、页面底色之上 */
+  pointer-events: none;     /* 不拦截任何点击与选中 */
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+#sky.is-ready {
+  opacity: 1;
+}
+
+/* ---------- 页面底色：浅白 ---------- */
+html {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(1100px 640px at 80% 4%, #f1f6fc 0%, rgba(241, 246, 252, 0) 62%),
+    radial-gradient(820px 560px at 4% 96%, #f4f8fd 0%, rgba(244, 248, 253, 0) 60%),
+    linear-gradient(180deg, #ffffff 0%, #fcfdfe 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+/* ---------- 让星图透出来：容器背景改透明 ---------- */
+body,
+#main,
+.page,
+.page__inner-wrap,
+.page__content,
+.archive,
+.wrapper,
+.page__footer,
+.page__footer footer {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* ---------- 顶栏与页脚：磨砂浅白 ---------- */
+.masthead {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-bottom: 1px solid rgba(30, 58, 95, 0.08) !important;
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+  backdrop-filter: saturate(140%) blur(10px);
+}
+
+.page__footer {
+  border-top: 1px solid rgba(30, 58, 95, 0.07);
+  -webkit-backdrop-filter: saturate(140%) blur(6px);
+  backdrop-filter: saturate(140%) blur(6px);
+}
+
+/* ---------- 小屏与打印 ---------- */
+@media screen and (max-width: 768px) {
+  #sky {
+    opacity: 0;
+  }
+
+  #sky.is-ready {
+    opacity: 0.75;
+  }
+}
+
+@media print {
+  #sky {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sky {
+    transition: none;
+  }
+}
