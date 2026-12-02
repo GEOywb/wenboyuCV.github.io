@@ -29,10 +29,8 @@
   var INK = '38, 74, 122';          /* 星点与连线主色：冷灰蓝 */
   var INK_SOFT = '118, 156, 204';   /* 光晕色 */
 
-  var LINK_DIST = 125;              /* 星点互连距离 */
-  var CURSOR_DIST = 190;            /* 光标牵引半径 */
-  var QUIET = 0.55;                 /* 正文区域内的强度衰减（保证阅读清晰） */
-  var band = null;                  /* 正文栏的横向范围，此区间内星图略淡 */
+  var LINK_DIST = 130;              /* 星点互连距离 */
+  var CURSOR_DIST = 165;            /* 光标牵引半径 */
 
   /* ---------- 固定星座：放在页面四周的留白里 ---------- */
   var SHAPES = [
@@ -72,36 +70,22 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     buildStars();
     buildFigures();
-    measureBand();
-  }
-
-  /* 记录正文栏的横向范围：栏内星图略淡，栏外（左侧栏/右侧留白）保持清晰 */
-  function measureBand() {
-    var el = document.querySelector('.page__content') || document.querySelector('.archive');
-    if (!el) { band = null; return; }
-    var r = el.getBoundingClientRect();
-    band = { left: r.left, right: r.right };
-  }
-
-  function fade(x) {
-    if (!band) return 1;
-    return (x > band.left - 8 && x < band.right + 8) ? QUIET : 1;
   }
 
   function buildStars() {
     var narrow = W < 900;
     var count = narrow
-      ? Math.round(Math.min(80, Math.max(36, (W * H) / 14000)))
-      : Math.round(Math.min(210, Math.max(80, (W * H) / 7400)));
+      ? Math.round(Math.min(70, Math.max(32, (W * H) / 16000)))
+      : Math.round(Math.min(190, Math.max(70, (W * H) / 8200)));
 
     stars = [];
     for (var i = 0; i < count; i++) {
-      var bright = Math.random() < 0.16;
+      var bright = Math.random() < 0.15;
       stars.push({
         x: Math.random() * W,
         y: Math.random() * H,
-        r: bright ? 2.0 + Math.random() * 1.1 : 0.9 + Math.random() * 1.1,
-        a: bright ? 0.62 + Math.random() * 0.30 : 0.30 + Math.random() * 0.32,
+        r: bright ? 1.7 + Math.random() * 1.0 : 0.8 + Math.random() * 1.0,
+        a: bright ? 0.46 + Math.random() * 0.26 : 0.22 + Math.random() * 0.30,
         vx: (Math.random() - 0.5) * 0.08,
         vy: (Math.random() - 0.5) * 0.08,
         ph: Math.random() * Math.PI * 2,
@@ -146,14 +130,14 @@
     var t = now * 0.001;
 
     /* 两团极淡的星云 */
-    haze(0.16 * W, 0.16 * H, Math.max(W, H) * 0.55, 0.05);
-    haze(0.86 * W, 0.86 * H, Math.max(W, H) * 0.5, 0.042);
+    haze(0.16 * W, 0.16 * H, Math.max(W, H) * 0.55, 0.032);
+    haze(0.86 * W, 0.86 * H, Math.max(W, H) * 0.5, 0.026);
 
     /* 光标光晕 */
     if (pointer.inside) {
-      var g = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 210);
-      g.addColorStop(0, 'rgba(' + INK_SOFT + ',0.11)');
-      g.addColorStop(0.55, 'rgba(' + INK_SOFT + ',0.036)');
+      var g = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 190);
+      g.addColorStop(0, 'rgba(' + INK_SOFT + ',0.075)');
+      g.addColorStop(0.55, 'rgba(' + INK_SOFT + ',0.024)');
       g.addColorStop(1, 'rgba(' + INK_SOFT + ',0)');
       ctx.fillStyle = g;
       ctx.beginPath();
@@ -169,7 +153,7 @@
         : 9999;
       var target = near < Math.max(fig.box.w, fig.box.h) * 0.95 ? 1 : 0;
       fig.glow += (target - fig.glow) * 0.06;
-      var baseA = (0.15 + fig.glow * 0.12) * fig.a * fade(fig.box.x + fig.box.w / 2);
+      var baseA = (0.085 + fig.glow * 0.08) * fig.a;
 
       ctx.lineWidth = 1;
       ctx.strokeStyle = 'rgba(' + INK + ',' + baseA.toFixed(3) + ')';
@@ -184,16 +168,16 @@
       for (var p = 0; p < fig.pts.length; p++) {
         var pt = fig.pts[p];
         var tw = 0.5 + 0.5 * Math.sin(t * 0.9 + p * 1.7 + f);
-        var al = (0.42 + 0.26 * tw) * fig.mag[p] * fig.a + fig.glow * 0.30;
+        var al = (0.28 + 0.20 * tw) * fig.mag[p] * fig.a + fig.glow * 0.26;
         if (fig.mag[p] > 0.9) {
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, 7, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(' + INK_SOFT + ',0.085)';
+          ctx.fillStyle = 'rgba(' + INK_SOFT + ',0.05)';
           ctx.fill();
         }
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, 1.2 + fig.mag[p] * 0.9, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(' + INK + ',' + Math.min(al, 0.82).toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(' + INK + ',' + Math.min(al, 0.62).toFixed(3) + ')';
         ctx.fill();
       }
     }
@@ -235,13 +219,13 @@
 
       if (s.halo) {
         ctx.beginPath();
-        ctx.arc(px, py, 8, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(' + INK_SOFT + ',' + ((0.08 + s.glow * 0.10) * fade(px)).toFixed(3) + ')';
+        ctx.arc(px, py, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + INK_SOFT + ',' + (0.045 + s.glow * 0.06).toFixed(3) + ')';
         ctx.fill();
 
         /* 亮星加一点十字星芒 */
-        var ray = 5.0 + s.glow * 3.0;
-        ctx.strokeStyle = 'rgba(' + INK_SOFT + ',' + ((0.17 + s.glow * 0.18) * fade(px)).toFixed(3) + ')';
+        var ray = 4.2 + s.glow * 2.5;
+        ctx.strokeStyle = 'rgba(' + INK_SOFT + ',' + (0.11 + s.glow * 0.14).toFixed(3) + ')';
         ctx.lineWidth = 0.8;
         ctx.beginPath();
         ctx.moveTo(px - ray, py); ctx.lineTo(px + ray, py);
@@ -250,7 +234,7 @@
       }
       ctx.beginPath();
       ctx.arc(px, py, s.r + s.glow * 0.6, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(' + INK + ',' + Math.min(0.95, (s.a * twk + s.glow * 0.35) * fade(px)).toFixed(3) + ')';
+      ctx.fillStyle = 'rgba(' + INK + ',' + Math.min(0.9, s.a * twk + s.glow * 0.35).toFixed(3) + ')';
       ctx.fill();
 
       s._px = px;
@@ -267,7 +251,7 @@
         ddy = s1._py - s2._py;
         d2 = ddx * ddx + ddy * ddy;
         if (d2 < LINK_DIST * LINK_DIST) {
-          op = (1 - Math.sqrt(d2) / LINK_DIST) * 0.30 * fade((s1._px + s2._px) / 2);
+          op = (1 - Math.sqrt(d2) / LINK_DIST) * 0.16;
           ctx.strokeStyle = 'rgba(' + INK_SOFT + ',' + op.toFixed(3) + ')';
           ctx.beginPath();
           ctx.moveTo(s1._px, s1._py);
@@ -287,7 +271,7 @@
         var dd = Math.sqrt(ex * ex + ey * ey);
         if (dd < CURSOR_DIST) {
           var w = 1 - dd / CURSOR_DIST;
-          ctx.strokeStyle = 'rgba(' + INK + ',' + (w * 0.42).toFixed(3) + ')';
+          ctx.strokeStyle = 'rgba(' + INK + ',' + (w * 0.30).toFixed(3) + ')';
           ctx.beginPath();
           ctx.moveTo(pointer.x, pointer.y);
           ctx.lineTo(st._px, st._py);
@@ -378,7 +362,5 @@
   resize();
   raf = requestAnimationFrame(loop);
 })();
-
-
 
 
