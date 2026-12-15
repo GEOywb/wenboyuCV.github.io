@@ -175,7 +175,8 @@ redirect_from:
 **2025级（3人）**
 - **王晨辉**：机械臂控制
 - **彭飞**：目标识别
-- **左天舒**：多源融合
+- **左天舒**：多源融合（中科院一区顶刊1篇）
+- \[1] Tianshu Zuo, **Wenbo Yu**, Yuze Li, Liqiang Zhang, "I2DRNet: Illumination-Disentangled Intrinsic-Structural Diffusion Rectification Network for Hyperspectral and LiDAR Joint Classification," <em>Transactions on Geoscience and Remote Sensing</em>, vol. xx, no. xx, pp. xx, 2027.
 
 **2024级（2人）**
 - **任天鸣**：光谱重建（省部级项目1项）
