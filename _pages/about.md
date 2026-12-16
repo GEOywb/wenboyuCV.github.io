@@ -82,7 +82,7 @@ redirect_from:
 期刊论文
 ======
 **2027年** 
-* [1] Tianshu Zuo, **Wenbo Yu**, Yuze Li, Liqiang Zhang, "I2DRNet: Illumination-Disentangled Intrinsic-Structural Diffusion Rectification Network for Hyperspectral and LiDAR Joint Classification," <em>Transactions on Geoscience and Remote Sensing</em>, vol. xx, no. xx, pp. xx, 2027.
+* [1] Tianshu Zuo, **Wenbo Yu**, Yuze Li, Liqiang Zhang, "I2DRNet: Illumination-Disentangled Intrinsic-Structural Diffusion Rectification Network for Hyperspectral and LiDAR Joint Classification," <em>IEEE Transactions on Geoscience and Remote Sensing</em>, vol. xx, no. xx, pp. xx, 2027.
 
 **2026年** 
 * [2] Hongzhan Zhang, **Wenbo Yu***, Rui Liu, Liqiang Zhang, "GASPNet: Geometric Anisotropy and Scale-Aware Perception Network for Collaborative Optical-SAR Oriented Object Detection," <em>IEEE Transactions on Multimedia</em>, vol. xx, no. xx, pp. xx, 2026.
@@ -176,7 +176,7 @@ redirect_from:
 - **王晨辉**：机械臂控制
 - **彭飞**：目标识别
 - **左天舒**：多源融合（中科院一区顶刊1篇）
-- \[1] Tianshu Zuo, **Wenbo Yu**, Yuze Li, Liqiang Zhang, "I2DRNet: Illumination-Disentangled Intrinsic-Structural Diffusion Rectification Network for Hyperspectral and LiDAR Joint Classification," <em>Transactions on Geoscience and Remote Sensing</em>, vol. xx, no. xx, pp. xx, 2027.
+- \[1] Tianshu Zuo, **Wenbo Yu**, Yuze Li, Liqiang Zhang, "I2DRNet: Illumination-Disentangled Intrinsic-Structural Diffusion Rectification Network for Hyperspectral and LiDAR Joint Classification," <em>IEEE Transactions on Geoscience and Remote Sensing</em>, vol. xx, no. xx, pp. xx, 2027.
 
 **2024级（2人）**
 - **任天鸣**：光谱重建（省部级项目1项）
